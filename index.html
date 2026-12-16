@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HE Simulator</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: white;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.container {
+  width: min(440px, 92%);
+  padding: 32px;
+  background: #151f32;
+  border: 1px solid #29374d;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+h1 { margin: 8px 0; }
+
+p {
+  color: #a7b5ca;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #2878f0;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #1762d5; }
+
+.status {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #8da4c4;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="logo">📡</div>
+  <h1>HE Simulator</h1>
+
+  <p>
+    Header Enrichment Testing Environment
+  </p>
+
+  <p>
+    Click below to initiate a test request.
+    Your configured extension will add the
+    MSISDN request header.
+  </p>
+
+  <button onclick="runTest()">
+    Run HE Test
+  </button>
+
+  <div class="status" id="status">
+    Waiting for test request
+  </div>
+</div>
+
+<script>
+function runTest() {
+  document.getElementById("status").textContent =
+    "Opening test endpoint...";
+
+  window.location.href =
+    "http://localhost:8000/landing";
+}
+</script>
+
+</body>
+</html>
